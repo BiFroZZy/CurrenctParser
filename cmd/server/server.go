@@ -4,10 +4,11 @@ import (
 	"parser/internal/configs"
 	log "parser/internal/logger"
 	"parser/internal/parser"
-
 )
 
-var logger = log.InitLogger()
+var (
+	logger = log.InitLogger()
+)
 
 type Server struct{
 	cfg configs.Config
