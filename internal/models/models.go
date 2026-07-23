@@ -1,7 +1,5 @@
 package models
 
-import _"time"
-
 type Conversion_rates struct {
 	USD float64 `json:"USD"`
 	EUR float64 `json:"EUR"`
