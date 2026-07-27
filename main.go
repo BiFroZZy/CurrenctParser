@@ -3,37 +3,36 @@ package main
 import (
 	"embed"
 
-	"parser/cmd/server"
+	"parser/internal/models"
+	logs "parser/internal/logger"
 
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 )
 
-//go:embed all:frontend/dist
-var assets embed.FS
+
+var (
+	//go:embed all:frontend/dist
+	assets embed.FS
+	emptyRes models.Conversion_rates
+	logger = logs.InitLogger()
+)
 
 func main(){
-	srv, err := server.New()
-	if err != nil{
-		return 
-	}
-	if err := srv.Start(); err !=nil{
-		return
-	}
-	app := NewApp()
+	app := New()
 
 	if err := wails.Run(&options.App{
-        Title:  "Parser",
+        Title:  "Atlas",
         Width:  1024,
         Height: 768,
         AssetServer: &assetserver.Options{
             Assets: assets,
         },
         BackgroundColour: &options.RGBA{R: 27, G: 38, B: 54, A: 1},
-        OnStartup:        app.startup,
+        OnStartup:        app.Start,
         Bind:             []interface{}{app},
     }); err != nil {
-        println("Error:", err.Error())
+        logger.Err(err).Msg("Failed to start app")
     }
 }
