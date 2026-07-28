@@ -5,7 +5,6 @@ import (
 
 	"github.com/joho/godotenv"
 	"github.com/kelseyhightower/envconfig"
-	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 
 	log "parser/internal/logger"
@@ -15,10 +14,7 @@ var logger = log.InitLogger()
 type Config struct{
 	API_KEY 			string `envconfig:"API_KEY"`
 	Title 				string
-	Width 				int
-	Height 				int
 	AssetServer 		*assetserver.Options
-	BackgroundColour 	*options.RGBA
 	OnStartup        	func(context.Context)
 	Bind             	[]interface{}
 }

@@ -11,6 +11,8 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 )
 
+// сделать метод от структуры app для поиска валюты в строке, 
+// потом добавить эту функцию в app.jsx, а также сделать строку поиска 
 
 var (
 	//go:embed all:frontend/dist
@@ -24,13 +26,9 @@ func main(){
 
 	if err := wails.Run(&options.App{
         Title:  "Atlas",
-        Width:  1024,
-        Height: 768,
         AssetServer: &assetserver.Options{
             Assets: assets,
         },
-        BackgroundColour: &options.RGBA{R: 27, G: 38, B: 54, A: 1},
-        OnStartup:        app.Start,
         Bind:             []interface{}{app},
     }); err != nil {
         logger.Err(err).Msg("Failed to start app")
