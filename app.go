@@ -21,7 +21,7 @@ func New() *App {
 		return app
 	}
 	return &App{
-		cfg: cfg,
+		cfg: *cfg,
 		ctx: context.Background(),
 	}
 }

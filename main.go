@@ -11,9 +11,6 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 )
 
-// сделать метод от структуры app для поиска валюты в строке, 
-// потом добавить эту функцию в app.jsx, а также сделать строку поиска 
-
 var (
 	//go:embed all:frontend/dist
 	assets embed.FS
