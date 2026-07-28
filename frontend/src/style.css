@@ -1,17 +1,17 @@
 html {
-    background-color: rgba(27, 38, 54, 1);
+    background-color: #0f172a;
     text-align: center;
     color: white;
 }
-
 body {
     margin: 0;
     color: white;
     font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
     "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh;
 }
-
 @font-face {
     font-family: "Nunito";
     font-style: normal;
@@ -19,8 +19,106 @@ body {
     src: local(""),
     url("assets/fonts/nunito-v16-latin-regular.woff2") format("woff2");
 }
+#App {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
 
-#app {
-    height: 100vh;
+.search-currency {
+    margin-bottom: 24px;
+}
+
+.search-currency input {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px 20px;
+    font-size: 16px;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    background: #1e293b;
+    color: #e2e8f0;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-currency input:focus {
+    border-color: #64b5f6;
+}
+
+.search-currency input::placeholder {
+    color: #64748b;
+}
+
+.btn {
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-bottom: 32px;
+}
+
+.btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    background: #475569;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.loading {
+    color: #94a3b8;
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+.rates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+    padding: 0;
+}
+.rate-card {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px 12px;
     text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+}
+.rate-card:hover {
+    transform: translateY(-4px);
+    border-color: #64b5f6;
+}
+.rate-card .currency {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    color: #64b5f6;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+.rate-card .value {
+    display: block;
+    color: #f1f5f9;
+    font-size: 18px;
+    font-weight: 600;
+}
+.not-found {
+    color: #94a3b8;
+    font-size: 18px;
+    margin-top: 40px;
 }

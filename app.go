@@ -5,7 +5,6 @@ import (
 
 	"parser/internal/parser"
 	"parser/internal/configs"
-	"parser/internal/models"
 )
 
 type App struct {
@@ -15,6 +14,7 @@ type App struct {
 
 func New() *App {
 	var app *App
+	
 	cfg, err := configs.Load()
 	if err != nil{
 		logger.Error().Err(err).Msg("Failed to load configs")
@@ -22,18 +22,15 @@ func New() *App {
 	}
 	return &App{
 		cfg: cfg,
+		ctx: context.Background(),
 	}
 }
 
-func (a *App) Start(ctx context.Context) {
-	a.ctx = ctx
-}
-
-func (a *App) GetData() (models.Conversion_rates, error){
+func (a *App) GetData() ([]string, error){
 	result, err := parser.GetData("https://v6.exchangerate-api.com/v6/"+a.cfg.API_KEY+"/latest/USD")
 	if err != nil{
 		logger.Err(err).Msg("Failed to get data from API")
-		return emptyRes, err
+		return nil, err
 	}
 	return result, nil
 }
