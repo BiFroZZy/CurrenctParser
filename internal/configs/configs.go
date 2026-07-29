@@ -15,7 +15,8 @@ var logger = log.InitLogger()
 var envFile string
 
 type Config struct{
-	API_KEY 			string `envconfig:"API_KEY"`
+	API_KEY string `envconfig:"API_KEY"`
+    PGX_URL string `envconfig:"PGX_URL"`
 }
 
 func Load() (*Config, error) {

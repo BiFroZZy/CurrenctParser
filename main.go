@@ -3,12 +3,12 @@ package main
 import (
 	"embed"
 
-	"parser/internal/models"
-	logs "parser/internal/logger"
-
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
+
+	"parser/internal/models"
+	logs "parser/internal/logger"
 )
 
 var (
@@ -20,7 +20,6 @@ var (
 
 func main(){
 	app := New()
-
 	if err := wails.Run(&options.App{
         Title:  "Atlas",
         AssetServer: &assetserver.Options{

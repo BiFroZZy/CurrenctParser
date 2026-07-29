@@ -1,1 +1,1 @@
-# CurrenctParser
+# Parser (Atlas)

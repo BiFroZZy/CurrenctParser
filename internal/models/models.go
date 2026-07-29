@@ -1,12 +1,5 @@
 package models
 
-import (
-	"time"
-	"encoding/json"
-)
-
-const timeFormat = "Mon, 02 Jan 2006 15:04:05 -0700"
-
 type Conversion_rates struct {
 	USD float64 `json:"USD"`
 	EUR float64 `json:"EUR"`
@@ -89,29 +82,10 @@ type Conversion_rates struct {
 	PHP float64 `json:"PHP"`
 }
 
-type ExchangeTime struct {
-    time.Time
-}
-
-func (et *ExchangeTime) UnmarshalJSON(data []byte) error {
-    var s string
-    if err := json.Unmarshal(data, &s); err != nil {
-        return err
-    }
-    t, err := time.Parse(timeFormat, s)
-    if err != nil {
-        return err
-    }
-    et.Time = t
-    return nil
-}
-
-func (et ExchangeTime) MarshalJSON() ([]byte, error) {
-    return json.Marshal(et.Time.Format(timeFormat))
-}
-
 type Event struct {
-	Time_last_update_utc 	ExchangeTime 			`json:"time_last_update_utc"`
-	Time_next_update_utc 	ExchangeTime			`json:"time_next_update_utc"`
 	Conversion 				Conversion_rates 		`json:"conversion_rates"`
+}
+
+type Result struct{
+	LastRates string 	
 }
