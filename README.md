@@ -14,7 +14,7 @@ Run `wails build` in the console to create a binary file in the `build/bin` fold
 
 # Screenshots
 
-![Image alt](frontend\src\assets\images\photo_1_2026-07-29_18-38-13.jpg)
+![Image alt](frontend/src/assets/images/photo_1_2026-07-29_18-38-13.jpg)
 ___________________________________________
 
-![Image alt](frontend\src\assets\images\photo_2_2026-07-29_18-38-13.jpg)
+![Image alt](frontend/src/assets/images/photo_2_2026-07-29_18-38-13.jpg)
