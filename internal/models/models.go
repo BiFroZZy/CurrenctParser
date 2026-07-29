@@ -85,7 +85,3 @@ type Conversion_rates struct {
 type Event struct {
 	Conversion 				Conversion_rates 		`json:"conversion_rates"`
 }
-
-type Result struct{
-	LastRates string 	
-}
