@@ -15,7 +15,7 @@ func InitLogger() zerolog.Logger{
 	log := zerolog.New(LoggerOption()).With().Timestamp().Caller().Logger()
 	return log
 }
-
+ 
 func LoggerOption() io.Writer{
 	return zerolog.ConsoleWriter{
 		Out:        os.Stderr,
