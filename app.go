@@ -27,7 +27,8 @@ func New() *App {
 }
 
 func (a *App) GetData() ([]string, error){
-	result, err := parser.GetData("https://v6.exchangerate-api.com/v6/"+a.cfg.API_KEY+"/latest/USD")
+	prs := parser.CreateParser("https://v6.exchangerate-api.com/v6/"+a.cfg.API_KEY+"/latest/USD")
+	result, err := prs.GetData(context.Background())
 	if err != nil{
 		logger.Err(err).Msg("Failed to get data from API")
 		return nil, err

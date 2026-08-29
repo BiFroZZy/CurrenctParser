@@ -64,7 +64,7 @@ func TestLoad(t *testing.T){
 			wantErr:    true, 
 			isRealEnv:  false,
 		},
-	}
+	} // тест-кейсы
 
 	for _, test := range tests{
 		t.Run(test.name, func(t *testing.T){

@@ -1,6 +1,7 @@
 package parser
 
 import (
+	"context"
 	"net/http"
 	"net/http/httptest"
 	"sort"
@@ -52,7 +53,8 @@ func TestGetData(t *testing.T) {
 			}))
 			defer server.Close()
 
-			rates, err := GetData(server.URL)
+			prs := CreateParser(server.URL)
+			rates, err := prs.GetData(context.Background())
 
 			if test.wantErr {
 				require.Error(t, err)
