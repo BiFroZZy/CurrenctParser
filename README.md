@@ -7,6 +7,8 @@ This app was created to view live currency rates. The GUI was build with Wails l
 * Golang
 * JavaScript
 * Wails
+* Docker
+* Unit-tests
 
 # How to start using the app
 First of all, download npm https://nodejs.org/en/download/ and then run this line to verify:

@@ -7,14 +7,12 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 
-	"parser/internal/models"
 	logs "parser/internal/logger"
 )
 
 var (
 	//go:embed all:frontend/dist
 	assets embed.FS
-	emptyRes models.Conversion_rates
 	logger = logs.InitLogger()
 )
 

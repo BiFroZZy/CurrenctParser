@@ -1,5 +1,6 @@
 .env
 .gitignore
+*.out
 build/bin
 node_modules
 frontend/dist
