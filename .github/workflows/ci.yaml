@@ -26,6 +26,13 @@ jobs:
       - name: Downloading dependencies...
         run: go mod download 
       
+      - name: Setup test files
+        run: |
+          echo "API_KEY=test-api-key-for-ci" > .env
+          echo "API_KEY=test-api-key-for-ci" > internal/configs/.env
+          mkdir -p frontend/dist
+          echo "<!DOCTYPE html><html><body>Test</body></html>" > frontend/dist/index.html
+
       - name: Running tests...
         run: go test -v -race ./...
       
