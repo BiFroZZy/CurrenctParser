@@ -1,6 +1,4 @@
-// internal/parser/parser_mock_test.go
 package parser
-
 import (
 	"context"
 	"errors"
@@ -15,7 +13,6 @@ import (
 
 	"parser/internal/parser/mocks"
 )
-
 func TestParser_GetData_WithMock(t *testing.T) {
 	tests := []struct {
 		name         string

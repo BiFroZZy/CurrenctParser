@@ -60,7 +60,6 @@ func TestGetData(t *testing.T) {
 				require.Error(t, err)
 				return
 			}
-
 			require.NoError(t, err)
 
 			sort.Strings(rates)
